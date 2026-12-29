@@ -24,10 +24,10 @@ header{position:fixed;top:22px;left:28px;right:28px;display:flex;justify-content
 h1{font:400 24px/1 "Lilita One",system-ui,sans-serif;margin:0;transition:opacity .5s}
 .home h1{opacity:0}.flat h1{opacity:1}
 nav{display:flex;gap:4px;pointer-events:auto}
-nav button{font:700 17px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 14px;border:0;background:none;color:#fff;cursor:pointer;position:relative}
-nav button::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:3px;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.9,.25,1)}
-nav button:hover::after,nav button[aria-current=true]::after{transform:scaleX(1)}
-button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}
+nav button,nav a{font:700 17px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 14px;border:0;background:none;color:#fff;cursor:pointer;position:relative;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+nav button::after,nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:3px;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+nav button:hover::after,nav a:hover::after,nav button[aria-current=true]::after{transform:scaleX(1)}
+button:focus-visible,nav a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:8px}
 #panel{position:fixed;right:5vw;top:50%;width:min(390px,40vw);max-height:calc(100% - 170px);overflow:auto;padding:30px 32px;border-radius:26px;background:#fff;visibility:hidden;opacity:0;transform:translateY(calc(-50% + 40px)) scale(.94);transform-origin:50% 100%;transition:transform .3s ease-in,opacity .2s,visibility .3s}
 #panel.in{visibility:visible;opacity:1;transform:translateY(-50%);transition:transform .7s cubic-bezier(.2,1.35,.35,1),opacity .2s,visibility 0s}
 #panel>*{opacity:0;transform:translateY(16px)}
@@ -42,13 +42,13 @@ header,#hint{text-shadow:0 1px 10px #1c3a9c99}.flat header{text-shadow:none}
 #hint .touch{display:none}
 @media(hover:none){#hint .touch{display:inline}#hint .keys{display:none}}
 @media(max-width:640px){
- header{top:12px;left:18px;right:8px}h1{font-size:19px}nav button{padding:0 10px;font-size:16px}nav button::after{left:10px;right:10px}
+ header{top:8px;left:8px;right:8px;justify-content:center}h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.flat h1{position:static;clip-path:none;width:auto;height:auto}nav button,nav a{padding:0 12px;font-size:17px}nav button::after,nav a::after{left:12px;right:12px}
  #panel{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:50%;padding:20px 22px;font-size:16px;line-height:1.42;transform:translateY(50px) scale(.95)}
  #panel.in{transform:none}h2{font-size:29px}#sub{margin-bottom:8px}#body p{margin-bottom:8px}
  .at #hint{opacity:0!important}
 }
 #plain{display:none}
-.flat{overflow:auto;background:#fff}.flat canvas,.flat #hint,.flat #panel,.flat nav{display:none}
+.flat{overflow:auto;background:#fff}.flat canvas,.flat #hint,.flat #panel,.flat nav button{display:none}
 .flat header{position:static;padding:28px 24px 0;color:inherit}.flat #plain{display:block;padding:12px 24px 40px;max-width:640px}
 @media(prefers-reduced-motion:reduce){#panel,#panel.in,#panel>*,#panel.in>*{transition:none}}
 </style>
@@ -56,10 +56,11 @@ header,#hint{text-shadow:0 1px 10px #1c3a9c99}.flat header{text-shadow:none}
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="A surfer in a lagoon. Use the arrow keys to surf, or the buttons above to go to a stop."></canvas>
-<header><h1>Arif Jamaluddin</h1><nav id="nav" aria-label="Stops"></nav></header>
+<header><h1>Arif Jamaluddin</h1><nav id="nav" aria-label="Main"><a id="normal" href="about/">Normal view</a></nav></header>
 <section id="panel" aria-live="polite"><h2 id="ttl"></h2><p id="sub"></p><div id="body"></div><button id="next">Keep surfing</button></section>
 <p id="hint"><span class="keys">Arrow keys or hold the mouse to surf. Space to jump.</span><span class="touch">Drag to surf. Tap to jump.</span></p>
 <main id="plain"></main>
+<noscript><p style="position:fixed;inset:auto 0 40%;text-align:center"><a href="about/" style="color:#fff">Read about Arif Jamaluddin</a></p></noscript>
 
 <script>
 // Stops. Positions are in screen terms: u = right, v = up the screen, from the start point.
@@ -327,7 +328,7 @@ addEventListener('keyup',e=>{const m=KEYS[e.key.toLowerCase()];if(m)key[m]=0});a
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptr={x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t:performance.now(),touch:e.pointerType!=='mouse',far:0}});
 canvas.addEventListener('pointermove',e=>{if(ptr){ptr.x=e.clientX;ptr.y=e.clientY;ptr.far=Math.max(ptr.far,Math.hypot(ptr.x-ptr.x0,ptr.y-ptr.y0))}});
 for(const n of['pointerup','pointercancel'])canvas.addEventListener(n,()=>{if(ptr&&n==='pointerup'&&ptr.far<12&&performance.now()-ptr.t<220)hop();ptr=null});
-STOPS.forEach(s=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>{goal=s;moved=true};s.btn=b;$('nav').append(b)});
+STOPS.forEach(s=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>{goal=s;moved=true};s.btn=b;$('nav').insertBefore(b,$('normal'))});
 $('next').onclick=()=>{goal=STOPS[(STOPS.indexOf(here)+1)%STOPS.length];moved=true;canvas.focus({preventScroll:true})};
 
 // ---------- simulation ----------
