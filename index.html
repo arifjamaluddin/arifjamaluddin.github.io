@@ -429,13 +429,14 @@ function step(dt){
  G.uFog.value.set(r*1.12,r*2.1);sea.position.set(Math.round(cam.f.x/2)*2+FX*14,0,Math.round(cam.f.z/2)*2+FZ*14);
  const sr=Math.min(46,24*fit+cam.zone*4);sun.target.position.set(cam.f.x+FX*3,0,cam.f.z+FZ*3);sun.position.copy(sun.target.position).addScaledVector(SUN,60);const sc=sun.shadow.camera;if(Math.abs(sc.right-sr)>1){sc.left=sc.bottom=-sr;sc.right=sc.top=sr;sc.near=5;sc.far=130;sc.updateProjectionMatrix()}
 }
-let first=true,last=0,slow=0,q=0;const draw=()=>q<2?composer.render():renderer.render(scene,camera);
-// trade sharpness for smoothness on slower machines
-function watch(ms){slow=lerp(slow||16,ms,.04);if(slow>23&&sinceIntro>4){slow=16;if(pr>1){pr=Math.max(1,pr*.75);size()}else if(q<2){q=2;pr=1;size()}}}
+let first=true,last=0,slow=0,seen=0,q=0;const draw=()=>composer.render();
+// On slower machines, trade sharpness and then glow for smoothness. Only sustained slowness counts, never one hiccup.
+function watch(ms){if(ms>100||document.hidden){slow=seen=0;return}slow=slow?lerp(slow,ms,.03):ms;if(++seen<150||sinceIntro<4)return;
+ if(slow>24&&pr>1.25){pr=Math.max(1.25,pr*.8);size();slow=seen=0}else if(slow>38&&q<2){q++;if(q===1)tilt.enabled=false;else{bloom.enabled=false;pr=1;size()}slow=seen=0}}
 step(1/60);draw();document.body.classList.add('on');
-if(!window.__manual)renderer.setAnimationLoop(ms=>{const raw=ms-last;last=ms;if(raw<200)watch(raw);step(clamp(raw/1000,.001,1/20));draw()});
+if(!window.__manual)renderer.setAnimationLoop(ms=>{const raw=ms-last;last=ms;watch(raw);step(clamp(raw/1000,.001,1/20));draw()});
 document.addEventListener('visibilitychange',()=>{slow=0});canvas.addEventListener('webglcontextlost',plainPage);
-window.__surf={S,sp,key,step,draw,go:s=>goal=s,hop,shoreD,info:renderer.info};
+window.__surf={S,sp,key,step,draw,go:s=>goal=s,hop,shoreD,info:renderer.info,quality:()=>[q,pr]};
 }
 </script>
 </body>
