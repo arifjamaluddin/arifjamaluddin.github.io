@@ -188,7 +188,7 @@ const sea=mesh(scene,seaGeo,toon('#fff',{core:.0,bounce:0,uniforms:waterU,vpars:
  float st=ns(vec2(sw.z*1.25,sw.y*1.6+3.));foam=max(foam,cut(.60,st*smoothstep(-1.35,-.1,sw.y)*step(sw.y,.2)*smoothstep(.15,.6,sw.x)*1.15));
  // foam lettering
  vec2 tu=toUV(q);tu.y-=${f1(DV)};vec2 wob=vec2(sin(tu.y*1.3+t*1.1),cos(tu.x*.9+t*.9))*.07;vec2 uv=(tu+wob)/vec2(${f1(DW)},${f1(DH)})+.5;
- if(uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.){float tx=texture2D(uText,uv).r,wipe=smoothstep(0.,.12,uIntro*1.25-uv.x-n2*.08);foam=max(foam,cut(.5,tx*wipe+(n2-.5)*.10*step(.05,tx)));}
+ {float tx=texture2D(uText,clamp(uv,.002,.998)).r,wipe=smoothstep(0.,.12,uIntro*1.25-uv.x-n2*.08);foam=max(foam,cut(.5,tx*wipe+(n2-.5)*.10*step(.05,tx)));}
  // stop markers
  for(int i=0;i<2;i++){vec2 z=q-uZone[i].xy;float on=uZone[i].z,r=length(z),R=3.1+on*.55,a=atan(z.y,z.x)/6.2831853;
   float dash=cut(.30-on*.30,abs(fract(a*14.+t*.12)-.5));float w=.13+on*.05;foam=max(foam,(1.-cut(w,abs(r-R)))*max(dash,step(.98,on)));
@@ -423,7 +423,7 @@ function step(dt){
  tv.set(S.x+cam.la.x,0,S.z+cam.la.z).add(base).lerp(c0,start*.85*(1-cam.zone));if(here){here.sp??=P(...here.shot);cam.sp=here.sp}if(cam.sp)tv.lerp(cam.sp,cam.zone*.8);
  cam.f.lerp(tv,first?1:ease(5.5,dt));first=false;
  cam.intro=calm?1:1-Math.pow(1-clamp(sinceIntro/2.4,0,1),4);
- const fit=ratio>1.25?1:Math.min(2.2,Math.pow(1.25/ratio,.80)),wide=Math.max(0,cam.z.step(smooth(3,13,speed)*4.5,Math.min(dt,.03)));
+ const fit=ratio>1.5?1:Math.min(2.2,Math.pow(1.5/ratio,.80)),wide=Math.max(0,cam.z.step(smooth(3,13,speed)*4.5,Math.min(dt,.03)));
  const r=(41+wide+cam.zone*8+(1-cam.intro)*34)*fit;camera.position.set(cam.f.x+Math.sin(TH)*Math.sin(PHI)*r,Math.cos(PHI)*r+sp.kick.x,cam.f.z+Math.cos(TH)*Math.sin(PHI)*r);camera.lookAt(cam.f.x,sp.kick.x+.8,cam.f.z);
  cam.ox+=((here&&!ph?.17:0)-cam.ox)*ease(2.6,dt);cam.oy+=((here&&ph?.21:0)-cam.oy)*ease(2.6,dt);camera.setViewOffset(W,H,cam.ox*W,cam.oy*H,W,H);
  G.uFog.value.set(r*1.12,r*2.1);sea.position.set(Math.round(cam.f.x/2)*2+FX*14,0,Math.round(cam.f.z/2)*2+FZ*14);
