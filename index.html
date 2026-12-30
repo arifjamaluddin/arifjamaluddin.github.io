@@ -74,6 +74,7 @@ const STOPS = [
     body:[{h:'The Businessman',t:'I was assistant director on this short film by Nathan Ginter. It played at Fantastic Fest and NFFTY.',href:'https://vimeo.com/714220746',link:'Watch the film'},
           {h:'More films I’ve helped with',links:[['Melting Pot','https://vimeo.com/277812372'],['Biting Barbels, the trailer','https://www.youtube.com/watch?v=IKspsV1REig'],['Quarantine Dreaming, a music video','https://www.youtube.com/watch?v=KfRryKiXyKE']]},
           {h:'A subway sign for my apartment',t:'Live train times, weather, scores and surf on two LED panels.',img:'about/sign-trains.png',alt:'The LED sign showing two A trains to 42 St, one now and one in 12 minutes',href:'https://github.com/arifjamaluddin/nyc-subway-led-sign',link:'See how it works'},
+          {h:'A surf map that checks the waves',t:'I’m building a framed map of ocean currents with a small e-paper screen that shows live forecasts for 12 of my surf spots.',img:'about/surf-map.jpg',alt:'Design mockup: a black and white map of ocean currents in a walnut frame, with a small screen reading 3 to 4 feet at Rockaway'},
           {h:'askcsv',t:'Ask a spreadsheet a question in plain English and get an answer and a chart.',href:'https://github.com/arifjamaluddin/askcsv',link:'askcsv on GitHub'},
           {h:'notes-mcp',t:'Lets Claude search a folder of your own notes.',href:'https://github.com/arifjamaluddin/notes-mcp',link:'notes-mcp on GitHub'},
           {h:'promptcheck',t:'Tells you whether a change to an AI prompt made the answers worse.',href:'https://github.com/arifjamaluddin/promptcheck',link:'promptcheck on GitHub'}] },
@@ -310,6 +311,10 @@ let signU=null;const signs=['trains','clock','weather'].map(n=>{const x=texLoad.
  mesh(g,rb(2.7,.17,.85,.07),cream,-.4,1.56,1.02,.08);for(let j=0;j<3;j++)for(let k=0;k<9;k++)mesh(g,rb(.2,.09,.17,.03),(j*9+k)%7===3?M.red:grey,-1.5+k*.275,1.665-j*.018,.78+j*.23,.08).castShadow=false;
  mesh(g,lathe([[0,0],[.26,0],[.28,.62],[.22,.62],[.2,.1],[0,.1]]),M.teal,2.05,1.49,.6);mesh(g,new THREE.TorusGeometry(.17,.05,8,18),M.teal,2.35,1.8,.6);
  const books=[[M.red,1.15,0],[M.yellow,1.0,.2],[M.teal,1.1,-.12]];books.forEach(([m,w,r],k)=>mesh(g,rb(w,.24,.8,.05),m,2.05,1.62+k*.25,-.6,0,r));}
+// the framed surf map on an easel
+{const g=on(2,3.3,-3.9,-.1,-.05),x=texLoad.load('about/surf-map.jpg');x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=8;for(const[a,z,r]of[[-.8,0,.12],[.8,0,-.12]])mesh(g,new THREE.CylinderGeometry(.06,.07,2.9,8),M.dark,a,1.4,z-.12,-.16,0,r);mesh(g,new THREE.CylinderGeometry(.06,.07,2.7,8),M.dark,0,1.25,-.75,.32);
+ const b=new THREE.Group();b.position.set(0,1.85,.1);b.rotation.x=-.16;g.add(b);mesh(b,rb(2.9,2.02,.16,.07),toon('#8a5236'));mesh(b,rb(2.3,.12,.34,.04),M.dark,0,-1.08,.08);
+ mesh(b,new THREE.PlaneGeometry(2.66,1.78),toon('#fff',{core:.35,bounce:0,uniforms:{uMap:{value:x}},fpars:'uniform sampler2D uMap;',frag:'vec2 u=vL.xy/vec2(2.66,1.78)+.5;base=texture2D(uMap,vec2(mix(.054,.946,u.x),mix(.095,.922,u.y))).rgb;'}),0,0,.09).castShadow=false}
 // Michigan corner by the lighthouse: a flag and a football
 {const g=on(0,3.1,-1.5,0,-.05),c=document.createElement('canvas');c.width=512;c.height=288;const q=c.getContext('2d');q.fillStyle='#00274c';q.fillRect(0,0,512,288);q.fillStyle='#ffcb05';q.fillRect(0,0,512,30);q.fillRect(0,258,512,30);q.font='118px "Lilita One",sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText('Go Blue',256,150,470);const x=new THREE.CanvasTexture(c);x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=8;
  mesh(g,new THREE.CylinderGeometry(.07,.09,4.4,10),M.white,0,2.2,0);mesh(g,new THREE.SphereGeometry(.15,12,10),M.yellow,0,4.45,0);
