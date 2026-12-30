@@ -8,7 +8,7 @@ Live at https://arifjamaluddin.github.io
 - Text for each stop is in the `STOPS` list near the top of the scripts.
 - `about/` is the normal, readable page: career, projects, surfing and contact.
 - `spots.js` is the list of surf spots on the globe. Add a line to add a spot. `globe.js` draws it.
-- `connect.js` is the contact form. It sends through [Web3Forms](https://web3forms.com) once its public form key is filled in.
+- `connect.js` is the contact form. It sends to a private Google Form, which emails about each new message.
 - `vendor/three` is three.js r170 (MIT).
 - `Interactive3DCharacter` is an older demo from 2020, based on a Codrops tutorial.
 

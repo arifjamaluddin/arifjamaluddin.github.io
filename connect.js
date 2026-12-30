@@ -1,7 +1,8 @@
-// The contact form on both pages. Messages go through Web3Forms, which forwards them by email.
-// KEY is Web3Forms' public form key. It stands in for the address, so no email address appears anywhere on the site.
+// The contact form on both pages. Messages go to a private Google Form, which emails its owner about each new one.
+// KEY is the Google Form's public id, so no email address appears anywhere on the site. FIELDS are its question ids.
+// Google doesn't let another site read its reply, so only a failed connection shows as an error.
 // While KEY is empty, visitors get the LinkedIn link instead of a form that can't send.
-const KEY = '';
+const KEY = '1FAIpQLSf8v8Vptva_jf75jZ-8lEcLN9W4_ie1OJprPdmQn2yPnMKq3Q', FIELDS = { name: 'entry.246018556', email: 'entry.816512025', message: 'entry.840705716' };
 export const READY = !!KEY;
 const LINKEDIN = 'https://www.linkedin.com/in/arifjamaluddin/';
 const CSS = `.reach p{margin:0 0 12px}.reach form{display:grid;gap:12px;margin:0}.reach label{display:grid;gap:4px;font-weight:700}
@@ -21,8 +22,7 @@ export function mountForm(box, key = globalThis.__formKey || KEY) {
   form.onsubmit = async e => {
     e.preventDefault(); if (trap.checked) return; send.disabled = true; send.textContent = 'Sending'; note.textContent = '';
     try {
-      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: key, subject: `Website message from ${name.value}`, from_name: 'arifjamaluddin.github.io', name: name.value, email: email.value, message: text.value }) });
-      if (!r.ok) throw new Error(r.status);
+      await fetch(`https://docs.google.com/forms/d/e/${key}/formResponse`, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [FIELDS.name]: name.value, [FIELDS.email]: email.value, [FIELDS.message]: text.value }) });
       const again = el('button', { type: 'button', textContent: 'Write another' }); again.onclick = () => { form.reset(); box.replaceChildren(form); name.focus({ preventScroll: true }); };
       const done = el('p', { tabIndex: -1 }, el('strong', { textContent: `Sent. Thanks, ${name.value}!` }), ' I’ll reply by email.'); box.replaceChildren(done, again); done.focus({ preventScroll: true });
       dispatchEvent(new Event('message-sent'));
