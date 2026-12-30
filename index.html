@@ -68,7 +68,7 @@ header,#hint{text-shadow:0 1px 10px #1c3a9c99}.flat header{text-shadow:none}
 const STOPS = [
   { id:'career', name:'Career', zone:[-25,2], shot:[-26,10.5], title:'Career', sub:'Software engineer in New York',
     body:[{h:'Amazon, 2021 to now',t:'I’m a software engineer. I build web apps, search and AI features, from the screen you tap to the servers behind it.'},
-          {h:'University of Michigan',t:'I studied computer science in Ann Arbor, with summer internships in Chicago and San Francisco. Go Blue!'},
+          {h:'University of Michigan',t:'I studied computer science in Ann Arbor, with internships in Chicago, Hawaii and remote. Go Blue!'},
           {href:'about/#career',link:'More about my career'}] },
   { id:'projects', name:'Projects', zone:[2,20.4], shot:[4,30.5], title:'Projects', sub:'Film, lights and software',
     body:[{h:'The Businessman',t:'I was assistant director on this short film by Nathan Ginter. It played at Fantastic Fest and NFFTY.',href:'https://vimeo.com/714220746',link:'Watch the film'},
@@ -377,7 +377,7 @@ const splash=(x,y,z,power,vx=0,vz=0)=>{ring(x,z,1.6+power*.32);const n=Math.roun
 
 // ---------- floating toys you can bump ----------
 const toys=[];function toy(u,v,r,y,build){const g=new THREE.Group(),b=new THREE.Group(),p=P(u,v);g.position.copy(p);g.add(b);build(b);scene.add(g);pop(g,u,v);toys.push({g,b,r,y,x:p.x,z:p.z,hx:p.x,hz:p.z,vx:0,vz:0,tx:new Spring(0,1.3,.18),tz:new Spring(0,1.3,.18),home:y===0})}
-const buoy=b=>{mesh(b,lathe([[0,-.4],[.62,-.35],[.72,0],[.62,.32],[.3,.45],[.2,1.35],[0,1.4]]),toon('#ff5a4f',{frag:'base=mix(base,vec3(1.,.96,.92),cut(.62,vL.y)*(1.-cut(1.0,vL.y)));'}));mesh(b,new THREE.SphereGeometry(.17,12,10),toon('#ffd65c',{frag:'glow=1.;base*=1.35;'}),0,1.5,0)};
+const buoy=b=>{mesh(b,new THREE.SphereGeometry(.78,28,20),toon('#ff5a4f',{frag:'base=mix(base,vec3(1.,.96,.92),cut(-.02,vL.y)*(1.-cut(.30,vL.y)));'}),0,.16,0);mesh(b,new THREE.CylinderGeometry(.17,.24,.2,16),M.navy,0,.98,0);mesh(b,new THREE.TorusGeometry(.2,.055,8,20),M.navy,0,1.22,0,0,.6,0)};
 [[-15,-4.6],[-19.5,-2.6],[15,-4.6],[19.5,-2.6],[-5,14],[7,15],[-6,-15],[7,-14]].forEach(([u,v])=>toy(u,v,.75,0,buoy));
 toy(tall?4.6:5.4,tall?-11.5:-6.2,.95,.45,b=>mesh(b,new THREE.SphereGeometry(.95,32,24),toon('#fff6ea',{frag:'float a=atan(vL.z,vL.x)/6.2831853*6.;float k=floor(a+3.);vec3 q=k<1.?vec3(1.,.3,.3):k<2.?vec3(1.):k<3.?vec3(1.,.72,.2):k<4.?vec3(1.):k<5.?vec3(.1,.7,.75):vec3(1.);base=mix(q,vec3(1.),cut(.93,abs(vL.y)/.95));'})));
 toy(tall?-4.6:-5.6,tall?-11:-6.8,1.15,.12,b=>mesh(b,new THREE.TorusGeometry(.9,.34,18,40).rotateX(Math.PI/2),toon('#ff7fa5',{frag:'base=mix(base,vec3(1.),step(.5,fract(atan(vL.z,vL.x)/6.2831853*6.)));'})));
