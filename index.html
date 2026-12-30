@@ -6,7 +6,7 @@
 <meta name="description" content="The personal site of Arif Jamaluddin, a software engineer in New York. Surf around a small 3D lagoon to see projects, short films and surf spots, and say hello.">
 <link rel="canonical" href="https://arifjamaluddin.github.io/">
 <meta property="og:title" content="Arif Jamaluddin">
-<meta property="og:description" content="Software engineer in New York. Grab a board and look around.">
+<meta property="og:description" content="Surfing, films and side projects from New York. Grab a board and look around.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arifjamaluddin.github.io/">
 <meta property="og:image" content="https://arifjamaluddin.github.io/share.png">
@@ -183,8 +183,8 @@ const letters=(()=>{const c=document.createElement('canvas');c.width=tall?1536:2
  g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.filter=`blur(${.035*k}px)`;
  const T=(s,u,v,size)=>{g.font=`${size*k}px "Lilita One",sans-serif`;g.fillText(s,(u+DW/2)*k,(DH/2-v)*k)};
  const arrow=(u,v,dir,s,up=0)=>{g.save();g.translate((u+DW/2)*k,(DH/2-v)*k);g.rotate(-up*Math.PI/2);g.translate(-(u+DW/2)*k,-(DH/2-v)*k);g.lineWidth=.3*k*s;g.lineCap=g.lineJoin='round';g.strokeStyle='#fff';g.beginPath();const x=(u+DW/2)*k,y=(DH/2-v)*k,l=1.5*k*s;g.moveTo(x-dir*l,y);g.quadraticCurveTo(x,y-.5*k*s,x+dir*l,y);g.moveTo(x+dir*l*.45,y-.62*k*s);g.lineTo(x+dir*l,y);g.lineTo(x+dir*l*.38,y+.55*k*s);g.stroke();g.restore()};
- if(tall){T('Arif',0,6.2,4.3);T('Jamaluddin',0,2.5,2.9);T('Software engineer',0,-.1,1.05);T('New York',0,-1.4,1.05);T('Career',-4.2,-3.7,1.15);arrow(-4.2,-5,-1,.7);T('Surfing',4.2,-3.7,1.15);arrow(4.2,-5,1,.7);T('Projects',-4.2,-6.7,1.15);arrow(-4.2,-8.4,1,.7,1);T('Connect',4.2,-6.7,1.15);arrow(4.2,-8.4,1,.7,-1)}
- else{T('Arif Jamaluddin',0,2.1,3.7);T('Software engineer, New York',0,-.9,1.15);T('Career',-13.2,-3.3,1.2);arrow(-13.2,-4.8,-1,.9);T('Projects',-4.6,-3.3,1.2);arrow(-4.6,-5.2,1,.8,1);T('Connect',4.6,-3.3,1.2);arrow(4.6,-5.2,1,.8,-1);T('Surfing',13.2,-3.3,1.2);arrow(13.2,-4.8,1,.9)}
+ if(tall){T('Arif',0,6.2,4.3);T('Jamaluddin',0,2.5,2.9);T('Surfing, films',0,-.1,1.05);T('and side projects',0,-1.4,1.05);T('Career',-4.2,-3.7,1.15);arrow(-4.2,-5,-1,.7);T('Surfing',4.2,-3.7,1.15);arrow(4.2,-5,1,.7);T('Projects',-4.2,-6.7,1.15);arrow(-4.2,-8.4,1,.7,1);T('Connect',4.2,-6.7,1.15);arrow(4.2,-8.4,1,.7,-1)}
+ else{T('Arif Jamaluddin',0,2.1,3.7);T('Surfing, films and side projects',0,-.9,1.15);T('Career',-13.2,-3.3,1.2);arrow(-13.2,-4.8,-1,.9);T('Projects',-4.6,-3.3,1.2);arrow(-4.6,-5.2,1,.8,1);T('Connect',4.6,-3.3,1.2);arrow(4.6,-5.2,1,.8,-1);T('Surfing',13.2,-3.3,1.2);arrow(13.2,-4.8,1,.9)}
  const x=new THREE.CanvasTexture(c);x.anisotropy=8;return x})();
 
 const zoneU=STOPS.map(s=>{const w=P(...s.zone);s.pos=w;s.on=new Spring(0,2.2,.42);return new THREE.Vector3(w.x,w.z,0)});
