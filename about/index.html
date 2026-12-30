@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>About Arif Jamaluddin</title>
-<meta name="description" content="Arif Jamaluddin, software engineer in New York: career, film, projects, surfing and links.">
+<meta name="description" content="Arif Jamaluddin, software engineer in New York: career, projects, surfing and how to reach me.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:title" content="Arif Jamaluddin">
-<meta property="og:description" content="Software engineer in New York. Career, film, projects and surf spots.">
+<meta property="og:description" content="Software engineer in New York. Career, projects and surf spots.">
 <meta property="og:url" content="https://arifjamaluddin.github.io/about/">
 <meta property="og:image" content="https://arifjamaluddin.github.io/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,8 +48,9 @@ h1{font-size:clamp(46px,6.2vw,80px);margin-bottom:18px}
 .jobs div:last-child p:last-child{margin:0}
 time{font-variant-numeric:tabular-nums}
 
-#creative{background:var(--ink);color:#fff}
-#projects{background:#dff4f7}
+#projects{background:var(--ink);color:#fff}
+.jobs .blue{background:#00274c;color:#fff;border:0;border-radius:16px;padding:28px;margin-inline:-28px}.more{margin-top:clamp(36px,5vw,56px)}.films{list-style:none;margin:20px 0 0;padding:0}.films li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:4px 40px;padding-block:16px;border-top:1px solid #7566b0}.films a{font-weight:700;justify-self:start}
+.go-blue{display:block;font:400 clamp(34px,4.6vw,52px)/1 "Lilita One",system-ui,sans-serif;color:#ffcb05;margin-top:18px}
 .big{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:clamp(28px,4vw,48px)}
 .big img{border-radius:16px;width:100%;height:auto}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);margin-top:clamp(48px,6vw,80px)}
@@ -73,6 +74,7 @@ article a{font-weight:700}
 
 footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
 footer .go{margin-top:24px}
+#form:not(:empty){background:#fff;color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px)}#form:empty{display:none}
 @media(max-width:1040px){
  #top{--h:max(420px,55.56vw);min-height:0;background:linear-gradient(#2b8fd0,#2b8fd000) 0 calc(100% - var(--h) + 44px)/100% 44px no-repeat,url(hero.jpg) 0 100%/auto var(--h) no-repeat #2b8fd0;padding-bottom:calc(var(--h) - 20px)}
  .hi{padding-block:22px 26px}.hi>div{width:auto;margin:0;max-width:600px}
@@ -81,15 +83,16 @@ footer .go{margin-top:24px}
  body{font-size:17px}
  #top nav{justify-content:space-between;padding-block:14px;font-size:min(16px,4vw);gap:8px}
  #top p{font-size:19px}
- .jobs li,.big,.two,.likes{grid-template-columns:minmax(0,1fr)}
- .likes div:last-child{order:-1}
+ .jobs li,.films li,.big,.two,.likes{grid-template-columns:minmax(0,1fr)}
+ #surfing .likes>div:last-child{order:-1}
+ .jobs .blue{margin-inline:-12px;padding:22px 12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header id="top">
- <nav class="in" aria-label="Main"><a href="#career">Career</a><a href="#creative">Creative</a><a href="#projects">Projects</a><a href="#surfing">Surfing</a><a href="../">Surf view</a></nav>
+ <nav class="in" aria-label="Main"><a href="#career">Career</a><a href="#projects">Projects</a><a href="#surfing">Surfing</a><a href="#connect">Connect</a><a href="../">Surf view</a></nav>
  <div class="in hi"><div>
   <h1>Arif Jamaluddin</h1>
   <p>I’m a software engineer in New York. I build search and AI features that help people find what they need.</p>
@@ -100,32 +103,32 @@ footer .go{margin-top:24px}
 <section id="career"><div class="in">
  <h2>Career</h2>
  <ul class="jobs">
-  <li><div><h3>Amazon</h3><p>New York<br><time>May 2021</time> to now</p></div>
-   <div><p><strong>Software Development Engineer II.</strong> I’ve been tech lead for search on AWS Skill Builder, where people learn cloud skills. That covers search results, autocomplete and AI features built with Amazon Bedrock.</p><p>I work across the stack: React and TypeScript in front, Node.js and AWS behind.</p></div></li>
-  <li><div><h3>Relativity</h3><p>Chicago<br>Summer <time>2020</time></p></div>
-   <div><p><strong>Software engineering intern.</strong> I built features for the design system shared by the company’s engineers, and helped refactor the product’s interface.</p></div></li>
-  <li><div><h3>TeamFUND</h3><p>San Francisco<br>Summer <time>2019</time></p></div>
-   <div><p><strong>Software engineering intern.</strong> I designed the interface for a web database and built a view that turns investment data into clear metrics.</p></div></li>
-  <li><div><h3>University of Michigan</h3><p>Ann Arbor<br><time>2018</time> to <time>2022</time></p></div>
-   <div><p><strong>Bachelor of Science in Computer Science.</strong></p></div></li>
+  <li><div><h3>Amazon</h3><p>New York<br><time>2021</time> to now</p></div>
+   <div><p><strong>Software engineer.</strong> I build web apps, search and AI features, from the screen you tap to the servers behind it.</p></div></li>
+  <li><div><h3>Internships</h3><p>Chicago and San Francisco<br><time>2019</time> and <time>2020</time></p></div>
+   <div><p><strong>Software engineering intern.</strong> I spent one summer at TeamFUND and one at Relativity, mostly building interfaces.</p></div></li>
+  <li class="blue"><div><h3>University of Michigan</h3><p>Ann Arbor<br><time>2018</time> to <time>2022</time></p></div>
+   <div><p><strong>Bachelor of Science in Computer Science.</strong></p><b class="go-blue">Go Blue!</b></div></li>
  </ul>
-</div></section>
-
-<section id="creative"><div class="in">
- <h2>Creative</h2>
- <article class="big">
-  <img src="set.jpg" width="1200" height="800" alt="A toy film set on an island: a camera on a tripod in front of a big screen counting down">
-  <div><h3>The Businessman</h3><p>A short film by Nathan Ginter about a girl on her way home and the salesman who won’t let her go. I was the assistant director.</p><p>It played at Fantastic Fest, the London Short Film Festival and NFFTY, and was a Vimeo Staff Pick. It won Best Writing at the Brooklyn Horror Film Festival and Best Student Short at the New Hampshire Film Festival.</p><a href="https://vimeo.com/714220746">Watch the film on Vimeo</a></div>
- </article>
- <article class="big flip">
-  <div class="sign"><img src="sign-trains.png" width="792" height="216" loading="lazy" alt="The sign showing two A trains to 42 St, one now and one in 12 minutes"><img src="sign-weather.png" width="792" height="216" loading="lazy" alt="The sign showing 54 degrees, partly sunny, with rain at 1 a.m."><img src="sign-surf.png" width="528" height="144" loading="lazy" alt="The sign showing the title of its surf report over pixel waves"></div>
-  <div><h3>A subway sign for my apartment</h3><p>A Raspberry Pi and two LED panels that look like the boards in the station. It shows live train times, the weather, scores and how the surf is doing.</p><p>In between, there are 80 tiny pixel animations of a cat named Milo.</p><a href="https://github.com/arifjamaluddin/nyc-subway-led-sign">See how it works on GitHub</a></div>
- </article>
 </div></section>
 
 <section id="projects"><div class="in">
  <h2>Projects</h2>
  <article class="big">
+  <img src="set.jpg" width="1200" height="800" alt="A toy film set on an island: a camera on a tripod in front of a big screen counting down">
+  <div><h3>The Businessman</h3><p>A short film by Nathan Ginter about a girl on her way home and the salesman who won’t let her go. I was the assistant director.</p><p>It played at Fantastic Fest, the London Short Film Festival and NFFTY, and was a Vimeo Staff Pick. It won Best Writing at the Brooklyn Horror Film Festival and Best Student Short at the New Hampshire Film Festival.</p><a href="https://vimeo.com/714220746">Watch the film on Vimeo</a></div>
+ </article>
+ <h3 class="more">More films I’ve helped with</h3>
+ <ul class="films">
+  <li><a href="https://vimeo.com/277812372">Melting Pot</a><span>Made by Nathan Ginter for the 2018 Presidential Scholar Salute at the Kennedy Center</span></li>
+  <li><a href="https://www.youtube.com/watch?v=IKspsV1REig">Biting Barbels</a><span>A trailer from Nathan Ginter, 2019</span></li>
+  <li><a href="https://www.youtube.com/watch?v=KfRryKiXyKE">Quarantine Dreaming</a><span>A 2020 music video for PLEASE HOLD, with each part shot by a different director</span></li>
+ </ul>
+ <article class="big flip">
+  <div class="sign"><img src="sign-trains.png" width="792" height="216" loading="lazy" alt="The sign showing two A trains to 42 St, one now and one in 12 minutes"><img src="sign-weather.png" width="792" height="216" loading="lazy" alt="The sign showing 54 degrees, partly sunny, with rain at 1 a.m."><img src="sign-surf.png" width="528" height="144" loading="lazy" alt="The sign showing the title of its surf report over pixel waves"></div>
+  <div><h3>A subway sign for my apartment</h3><p>A Raspberry Pi and two LED panels that look like the boards in the station. It shows live train times, the weather, scores and how the surf is doing.</p><p>In between, there are 80 tiny pixel animations of a cat named Milo.</p><a href="https://github.com/arifjamaluddin/nyc-subway-led-sign">See how it works on GitHub</a></div>
+ </article>
+ <article class="big flip">
   <img src="askcsv.jpg" width="1400" height="967" alt="askcsv answering which store makes the most money, with a sentence, a bar chart and the SQL it ran">
   <div><h3>askcsv</h3><p>Ask a spreadsheet a question in plain English. Claude writes the SQL, the app runs it, and you get an answer, a chart and every query it used.</p><p>Charts are drawn from query results, so the model never types a number itself.</p><p>TypeScript, React, SQLite</p><a href="https://github.com/arifjamaluddin/askcsv">See askcsv on GitHub</a></div>
  </article>
@@ -141,11 +144,13 @@ footer .go{margin-top:24px}
  <div class="likes">
   <div id="globe"><p>Rockaway Beach, New York. Ala Moana and Waikīkī, Oʻahu. Poʻipū Beach, Kauaʻi. Dana Point, California. Cannon Beach and Indian Beach, Oregon. Westport, Washington. Taghazout, Morocco.</p></div>
   <div><h2>Surfing</h2><p>These are the places I’ve surfed so far. Rockaway is home. The rest I’ve had to travel for.</p>
-  <h3>On land</h3><p>Michigan football and basketball, the Knicks, and Chelsea.</p></div>
+  <h3>On land</h3><p>The Knicks, Chelsea, and anything Michigan.</p></div>
  </div>
 </div></section>
 </main>
-<footer><div class="in"><h2>Say hello</h2><div class="go"><a href="https://www.linkedin.com/in/arifjamaluddin/">Message me on LinkedIn</a><a href="https://github.com/arifjamaluddin">GitHub</a><a href="../">Surf the site</a></div></div></footer>
-<script type="module">import('../globe.js').then(m=>m.mountGlobe(document.getElementById('globe'))).catch(()=>{});</script>
+<footer id="connect"><div class="in likes"><div><h2>Connect</h2><p>Tell me what you’re working on, or where the waves are good.</p><div class="go"><a href="https://github.com/arifjamaluddin">GitHub</a><a href="https://www.linkedin.com/in/arifjamaluddin/">LinkedIn</a><a href="../">Surf the site</a></div></div>
+ <div id="form"></div></div></footer>
+<script type="module">import('../globe.js').then(m=>m.mountGlobe(document.getElementById('globe'))).catch(()=>{});
+import('../connect.js').then(m=>{if(m.READY)m.mountForm(document.getElementById('form'))}).catch(()=>{});</script>
 </body>
 </html>
